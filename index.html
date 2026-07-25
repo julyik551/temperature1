@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #buttons {
+            display: flex;
+            gap: 20px;
+            margin: 20px;
+            justify-content: center;
+        }
+        #locations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        #boxes {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        img {
+            width: 500px;
+            height: auto;
+        }
+        .box {
+            display: flex;
+            align-items: center;
+        }
+        .name {
+            display: flexbox;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="buttons">
+        <button id="select-all" onclick="selectAll()">Select All</button>
+        <button id="clear-all" onclick="clearAll()">Clear All</button>
+    </div>
+    <div id="locations"></div>
+    <div id="boxes"></div>
+
+
+<script>
+    const location1 = document.getElementById("locations");
+    const boxes = document.getElementById("boxes");
+
+    const map = new Map();
+    map.set("hka", "赤鱲角");
+    map.set("cch", "長洲");
+    map.set("cwb", "清水灣");
+    map.set("hpv", "跑馬地");
+    map.set("hko", "天文台");
+    map.set("hkp", "香港公園");
+    map.set("se1", "啟德跑道公園");
+    map.set("ksc", "滘西洲");
+    map.set("klt", "九龍城");
+    map.set("ktg", "觀塘");
+    map.set("lfs", "流浮山");
+    map.set("ngp", "昂坪");
+    map.set("tyw", "北潭涌");
+    map.set("pen", "坪洲");
+    map.set("skg", "西貢");
+    map.set("sha", "沙田");
+    map.set("ssp", "深水埗");
+    map.set("skw", "筲箕灣");
+    map.set("sek", "石崗");
+    map.set("ssh", "上水");
+    map.set("sty", "赤柱");
+    map.set("tkl", "打鼓嶺");
+    map.set("tls", "大隴");
+    map.set("plc", "大美督");
+    map.set("tms", "大帽山");
+    map.set("yct", "大埔");
+    map.set("tc", "大老山");
+    map.set("vp1", "山頂");
+    map.set("jkb", "將軍澳");
+    map.set("ty1", "青衣");
+    map.set("twn", "荃灣可觀");
+    map.set("tw", "荃灣城門谷");
+    map.set("tu1", "屯門");
+    map.set("wgl", "橫瀾島");
+    map.set("wlp", "濕地公園");
+    map.set("hks", "黃竹坑");
+    map.set("wts", "黃大仙");
+    map.set("ylp", "元朗公園");
+
+    arr1 = [];
+    map.forEach((value, key) => {
+        const cb = document.createElement("div");
+        const checkbox = document.createElement("input");
+        cb.style.width = "150px";
+        checkbox.id = `cb_${key}`;
+        checkbox.type = "checkbox";
+        checkbox.checked = true;
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+                boxes.appendChild(createBox(key, value));
+            } else {
+                boxes.removeChild(document.getElementById(key));
+            }
+        });
+        arr1.push([checkbox, key, value]);
+        label = document.createElement("label");
+        label.textContent = value;
+        label.htmlFor = `cb_${key}`;
+        cb.appendChild(checkbox);
+        cb.appendChild(label);
+        location1.appendChild(cb);
+        const box = createBox(key, value);
+        boxes.appendChild(box);
+    });
+
+    function createBox(key, value) {
+        const box = document.createElement("div");
+        box.className = "box";
+        box.id = key;
+        const name = document.createElement("div");
+        name.className = "name";
+        for (const char of value) {
+            const p = document.createElement("p");
+            p.textContent = char;
+            name.appendChild(p);
+        }
+        const img = document.createElement("img");
+        img.src = `https://www.hko.gov.hk/wxinfo/ts/temp/${key}temp.png`;
+        box.appendChild(name);
+        box.appendChild(img);
+        return box;
+    }
+
+    function selectAll() {
+        arr1.forEach(([checkbox, key, value]) => {
+            checkbox.checked = true;
+            if (!document.getElementById(key)) {
+                boxes.appendChild(createBox(key, value));
+            }
+        });
+    }
+
+    function clearAll() {
+        arr1.forEach(([checkbox, key, value]) => {
+            checkbox.checked = false;
+            const box = document.getElementById(key);
+            if (box) {
+                boxes.removeChild(box);
+            }
+        });
+    }
+    
+</script>
+</body>
+</html>
